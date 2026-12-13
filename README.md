@@ -3,6 +3,10 @@ github-action-test-e2e
 
 Composite GitHub Action to run E2E tests (Playwright) for a brdgm.me application.
 
+After `npm ci`, the action installs Chromium headless shell and its system
+dependencies using the Playwright version from the project's lockfile. Tests
+must use headless Chromium, not other browsers or branded Chrome.
+
 Usage example:
 
 ```yaml
@@ -18,10 +22,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright:v1.51.1-noble
-      options: --user 1001
-
     steps:
       - uses: brdgm/github-action-test-e2e@v1
 ```
